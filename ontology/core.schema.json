@@ -1,1 +1,38 @@
-core.schema.json
+{
+  "$schema": "http://json-schema.org",
+  "title": "SanadEntityOntology",
+  "type": "object",
+  "required": ["company_id", "cr_number", "company_name_ar", "sector", "documents", "workforce", "requested_services"],
+  "properties": {
+    "company_id": { "type": "string" },
+    "cr_number": { "type": "string", "pattern": "^[0-9]{6,10}$" },
+    "company_name_ar": { "type": "string" },
+    "sector": { "type": "string", "enum": ["construction", "retail", "tech_services", "hospitality"] },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_type", "doc_number", "expiry_date"],
+        "properties": {
+          "doc_type": { "type": "string", "enum": ["CR", "TENANCY_CONTRACT", "MUNICIPAL_LICENSE", "CHAMBER_CERT", "TAX_CARD"] },
+          "doc_number": { "type": "string" },
+          "expiry_date": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "workforce": {
+      "type": "object",
+      "required": ["omani_count", "expat_count", "wps_compliant"],
+      "properties": {
+        "omani_count": { "type": "integer", "minimum": 0 },
+        "expat_count": { "type": "integer", "minimum": 0 },
+        "wps_compliant": { "type": "boolean" },
+        "expiring_visas_30d": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "requested_services": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["RENEW_MUNICIPAL", "NEW_WORK_PERMIT", "RENEW_CR", "VISA_RENEWAL"] }
+    }
+  }
+}
