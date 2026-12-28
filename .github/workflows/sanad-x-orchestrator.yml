@@ -12,34 +12,27 @@ jobs:
   validate-and-build:
     runs-on: ubuntu-latest
     steps:
-      - name: استنساخ مستودع Sanad Service Automation X
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: إعداد بيئة Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: تثبيت مكتبة التحقق من العقود
+      - name: Install Dependencies
         run: pip install jsonschema
 
-      - name: فحص عقد البيانات (Zero-Error Schema Validation)
-        run: |
-          python -c "
-          import json, jsonschema
-          schema = json.load(open('ontology/core.schema.json', encoding='utf-8'))
-          data = json.load(open('data/sample_company.json', encoding='utf-8'))
-          jsonschema.validate(instance=data, schema=schema)
-          print('✅ [Sanad X] البيانات مطابقة لعقد الأنطولوجيا بنسبة 100%')
-          "
+      - name: Validate Ontology Schema
+        run: python -c "import json, jsonschema; jsonschema.validate(json.load(open('data/sample_company.json', encoding='utf-8')), json.load(open('ontology/core.schema.json', encoding='utf-8'))); print('Schema Validated 100%')"
 
-      - name: تشغيل محرك Sanad Service Automation X
+      - name: Run Sanad X Core Engine
         run: python engines/sanad_x_engine.py
 
-      - name: حفظ الخريطة المعرفية المحدثة
+      - name: Commit Verified Knowledge Graph
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Sanad X Automation Bot"
           git add data/verified_graph.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "🚀 [Sanad X] تحديث آلي للخريطة الأنطولوجية وتقارير الامتثال"
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update verified ontology graph"
           git push
