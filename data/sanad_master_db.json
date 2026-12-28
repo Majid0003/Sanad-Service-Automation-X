@@ -1,0 +1,69 @@
+{
+  "companies": [
+    {
+      "company_id": "OM-ENT-001",
+      "cr_number": "1398452",
+      "company_name_ar": "مشاريع النهضة الحديثة للمقاولات ش.م.م",
+      "client_phone": "96891234567",
+      "sector": "construction",
+      "is_foreign_investment": false,
+      "cr_reg_date": "2022-03-10",
+      "documents": [
+        { "doc_type": "CR", "doc_number": "1398452", "expiry_date": "2028-05-15" },
+        { "doc_type": "TENANCY_CONTRACT", "doc_number": "MUN-99210", "expiry_date": "2026-11-01" },
+        { "doc_type": "CHAMBER_CERT", "doc_number": "OCCI-4412", "expiry_date": "2027-06-18" },
+        { "doc_type": "MUNICIPAL_LICENSE", "doc_number": "ML-77412", "expiry_date": "2027-01-10" }
+      ],
+      "workforce": { "omani_count": 4, "expat_count": 18, "wps_compliant": true },
+      "requested_services": ["RENEW_MUNICIPAL", "NEW_WORK_PERMIT"]
+    },
+    {
+      "company_id": "OM-ENT-002",
+      "cr_number": "1590411",
+      "company_name_ar": "الرواد العالمية للتقنية (استثمار أجنبي)",
+      "client_phone": "96892345678",
+      "sector": "foreign_investment",
+      "is_foreign_investment": true,
+      "cr_reg_date": "2026-01-20",
+      "documents": [
+        { "doc_type": "CR", "doc_number": "1590411", "expiry_date": "2029-01-20" },
+        { "doc_type": "IBAN_CERT", "doc_number": "BM-88210", "expiry_date": "2027-12-01" },
+        { "doc_type": "CHAMBER_CERT", "doc_number": "OCCI-9921", "expiry_date": "2027-01-20" }
+      ],
+      "workforce": { "omani_count": 0, "expat_count": 3, "wps_compliant": true },
+      "requested_services": ["BENEFICIARY_REG", "NEW_WORK_PERMIT"]
+    }
+  ],
+  "individuals": [
+    {
+      "sponsor_id": "OM-IND-101",
+      "civil_id": "18492011",
+      "sponsor_name_ar": "سالم بن حمدان المعولي",
+      "client_phone": "96895112233",
+      "worker_name": "ماريا سانتوس (عاملة منزل)",
+      "medical_passed": false,
+      "resident_card_expiry": "2026-11-15",
+      "documents": [
+        { "doc_type": "SPONSOR_ID", "doc_number": "18492011", "expiry_date": "2029-08-10" },
+        { "doc_type": "WORKER_PASSPORT", "doc_number": "P9948120", "expiry_date": "2027-04-10" }
+      ],
+      "requested_services": ["RESIDENT_CARD_RENEW"]
+    },
+    {
+      "sponsor_id": "OM-IND-102",
+      "civil_id": "20948112",
+      "sponsor_name_ar": "فاطمة بنت سعيد الحارثية",
+      "client_phone": "96896445566",
+      "worker_name": "زيارة عائلية / استقدام جديد",
+      "medical_passed": true,
+      "resident_card_expiry": "2027-05-01",
+      "documents": [
+        { "doc_type": "SPONSOR_ID", "doc_number": "20948112", "expiry_date": "2030-02-15" },
+        { "doc_type": "SALARY_CERT", "doc_number": "SAL-4410", "expiry_date": "2027-02-01" },
+        { "doc_type": "VISITOR_PASSPORT", "doc_number": "N881209", "expiry_date": "2028-09-20" },
+        { "doc_type": "KINSHIP_PROOF", "doc_number": "MAR-1102", "expiry_date": "2035-01-01" }
+      ],
+      "requested_services": ["DOMESTIC_WORK_PERMIT", "FAMILY_VISIT_VISA"]
+    }
+  ]
+}
