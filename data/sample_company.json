@@ -1,0 +1,19 @@
+{
+  "company_id": "OM-ENT-001",
+  "cr_number": "1398452",
+  "company_name_ar": "مشاريع النهضة الحديثة للمقاولات ش.م.م",
+  "sector": "construction",
+  "documents": [
+    { "doc_type": "CR", "doc_number": "1398452", "expiry_date": "2028-05-15" },
+    { "doc_type": "TENANCY_CONTRACT", "doc_number": "MUN-99210", "expiry_date": "2026-11-01" },
+    { "doc_type": "CHAMBER_CERT", "doc_number": "OCCI-4412", "expiry_date": "2027-06-18" },
+    { "doc_type": "MUNICIPAL_LICENSE", "doc_number": "ML-77412", "expiry_date": "2027-01-10" }
+  ],
+  "workforce": {
+    "omani_count": 4,
+    "expat_count": 18,
+    "wps_compliant": true,
+    "expiring_visas_30d": 2
+  },
+  "requested_services": ["RENEW_MUNICIPAL", "NEW_WORK_PERMIT"]
+}
