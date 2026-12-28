@@ -1,0 +1,78 @@
+{
+  "system": "Sanad Service Automation X",
+  "generated_at": "2026-12-28T15:55:21.590538",
+  "company_profile": {
+    "company_id": "OM-ENT-001",
+    "cr_number": "1398452",
+    "company_name_ar": "مشاريع النهضة الحديثة للمقاولات ش.م.م",
+    "sector": "construction"
+  },
+  "workforce_metrics": {
+    "total_staff": 22,
+    "omani_count": 4,
+    "expat_count": 18,
+    "actual_omanization_pct": 18.2,
+    "required_omanization_pct": 15.0,
+    "omanization_compliant": true,
+    "wps_compliant": true
+  },
+  "documents_health": {
+    "CR": {
+      "doc_number": "1398452",
+      "expiry_date": "2028-05-15",
+      "days_left": 504,
+      "is_valid": true
+    },
+    "TENANCY_CONTRACT": {
+      "doc_number": "MUN-99210",
+      "expiry_date": "2026-11-01",
+      "days_left": -57,
+      "is_valid": false
+    },
+    "CHAMBER_CERT": {
+      "doc_number": "OCCI-4412",
+      "expiry_date": "2027-06-18",
+      "days_left": 172,
+      "is_valid": true
+    },
+    "MUNICIPAL_LICENSE": {
+      "doc_number": "ML-77412",
+      "expiry_date": "2027-01-10",
+      "days_left": 13,
+      "is_valid": true
+    }
+  },
+  "proactive_alerts": [
+    "⛔ وثيقة منتهية: TENANCY_CONTRACT منذ 57 يوماً.",
+    "⚠️ تنبيه استباقي: MUNICIPAL_LICENSE تنتهي خلال 13 يوماً."
+  ],
+  "client_missing_checklist": [
+    "مطلوب توفير أو تجديد (TENANCY_CONTRACT) أولاً"
+  ],
+  "services_evaluation": [
+    {
+      "service_code": "RENEW_MUNICIPAL",
+      "service_name_ar": "تجديد الترخيص البلدي",
+      "status": "BLOCKED",
+      "blockers": [
+        "مطلوب توفير أو تجديد (TENANCY_CONTRACT) أولاً"
+      ],
+      "gov_fee_omr": 50.0,
+      "sanad_fee_omr": 5.0
+    },
+    {
+      "service_code": "NEW_WORK_PERMIT",
+      "service_name_ar": "إصدار مأذونية عمل جديدة",
+      "status": "READY",
+      "blockers": [],
+      "gov_fee_omr": 201.0,
+      "sanad_fee_omr": 7.0
+    }
+  ],
+  "financial_quote_omr": {
+    "government_fees": 251.0,
+    "sanad_service_fees": 12.0,
+    "vat_5_pct": 0.6,
+    "grand_total_omr": 263.6
+  }
+}
