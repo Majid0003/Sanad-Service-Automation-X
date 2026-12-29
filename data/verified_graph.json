@@ -1,6 +1,6 @@
 {
   "system": "Sanad Service Automation X v2.5 (Dual-Track)",
-  "generated_at": "2026-12-29T06:31:52.571927",
+  "generated_at": "2026-12-29T06:39:29.425107",
   "records": [
     {
       "track": "INDIVIDUAL",
@@ -19,8 +19,8 @@
       "missing_checklist": [],
       "services": [
         {
-          "service_name_ar": "تجديد بطاقة مقيم والبطاقة الصحية (سلسلة متكاملة)",
-          "authority": "شرطة عُمان السلطانية + الصحة",
+          "service_name_ar": "تجديد بطاقة مقيم وعمل (عامل)",
+          "authority": "شرطة عُمان السلطانية",
           "status": "BLOCKED",
           "blockers": [
             "تجديد جواز سفر العامل (أقل من 6 أشهر)",
@@ -57,7 +57,7 @@
       ],
       "services": [
         {
-          "service_name_ar": "تسجيل / تحديث رقم مستفيد (وزارة المالية)",
+          "service_name_ar": "تسجيل رقم مستفيد",
           "authority": "وزارة المالية",
           "status": "READY",
           "blockers": [],
@@ -65,7 +65,7 @@
           "sanad_fee_omr": 3.0
         },
         {
-          "service_name_ar": "طلب تصريح عمل تجاري (مأذونية)",
+          "service_name_ar": "طلب تصريح عمل تجاري",
           "authority": "وزارة العمل",
           "status": "BLOCKED",
           "blockers": [
@@ -102,8 +102,8 @@
       ],
       "services": [
         {
-          "service_name_ar": "تجديد الترخيص البلدي",
-          "authority": "البلدية",
+          "service_name_ar": "تجديد ترخيص بلدي",
+          "authority": "البلديات",
           "status": "BLOCKED",
           "blockers": [
             "توفير/تجديد (عقد الإيجار البلدي)"
@@ -112,7 +112,7 @@
           "sanad_fee_omr": 5.0
         },
         {
-          "service_name_ar": "طلب تصريح عمل تجاري (مأذونية)",
+          "service_name_ar": "طلب تصريح عمل تجاري",
           "authority": "وزارة العمل",
           "status": "READY",
           "blockers": [],
@@ -141,7 +141,7 @@
       "missing_checklist": [],
       "services": [
         {
-          "service_name_ar": "طلب تصريح عمل خاص (مأذونية عامل منزل)",
+          "service_name_ar": "طلب تصريح عمل خاص",
           "authority": "وزارة العمل",
           "status": "READY",
           "blockers": [],
