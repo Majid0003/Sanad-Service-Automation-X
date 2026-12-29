@@ -1,78 +1,169 @@
 {
-  "system": "Sanad Service Automation X",
-  "generated_at": "2026-12-28T16:38:08.008458",
-  "company_profile": {
-    "company_id": "OM-ENT-001",
-    "cr_number": "1398452",
-    "company_name_ar": "مشاريع النهضة الحديثة للمقاولات ش.م.م",
-    "sector": "construction"
-  },
-  "workforce_metrics": {
-    "total_staff": 22,
-    "omani_count": 4,
-    "expat_count": 18,
-    "actual_omanization_pct": 18.2,
-    "required_omanization_pct": 15.0,
-    "omanization_compliant": true,
-    "wps_compliant": true
-  },
-  "documents_health": {
-    "CR": {
-      "doc_number": "1398452",
-      "expiry_date": "2028-05-15",
-      "days_left": 504,
-      "is_valid": true
-    },
-    "TENANCY_CONTRACT": {
-      "doc_number": "MUN-99210",
-      "expiry_date": "2026-11-01",
-      "days_left": -57,
-      "is_valid": false
-    },
-    "CHAMBER_CERT": {
-      "doc_number": "OCCI-4412",
-      "expiry_date": "2027-06-18",
-      "days_left": 172,
-      "is_valid": true
-    },
-    "MUNICIPAL_LICENSE": {
-      "doc_number": "ML-77412",
-      "expiry_date": "2027-01-10",
-      "days_left": 13,
-      "is_valid": true
-    }
-  },
-  "proactive_alerts": [
-    "⛔ وثيقة منتهية: TENANCY_CONTRACT منذ 57 يوماً.",
-    "⚠️ تنبيه استباقي: MUNICIPAL_LICENSE تنتهي خلال 13 يوماً."
-  ],
-  "client_missing_checklist": [
-    "مطلوب توفير أو تجديد (TENANCY_CONTRACT) أولاً"
-  ],
-  "services_evaluation": [
+  "system": "Sanad Service Automation X v2.5 (Dual-Track)",
+  "generated_at": "2026-12-29T05:22:27.651330",
+  "records": [
     {
-      "service_code": "RENEW_MUNICIPAL",
-      "service_name_ar": "تجديد الترخيص البلدي",
-      "status": "BLOCKED",
-      "blockers": [
-        "مطلوب توفير أو تجديد (TENANCY_CONTRACT) أولاً"
+      "track": "INDIVIDUAL",
+      "id": "OM-IND-101",
+      "ref_number": "18492011",
+      "title_ar": "سالم بن حمدان المعولي (ماريا سانتوس (عاملة منزل))",
+      "subtitle_ar": "الرقم المدني للكفيل: 18492011 | الفحص الطبي: ⏳ غير مكتمل",
+      "client_phone": "96895112233",
+      "priority": "CRITICAL",
+      "risk_score": 105,
+      "alerts": [
+        "⚠️ قاعدة الـ 6 أشهر: جواز سفر العامل صالح لـ 102 يوماً فقط (يشترط 180 يوماً).",
+        "💸 غرامة تأخير بطاقة مقيم: منتهية منذ 44 يوماً (غرامة مقدرة: 20.000 ر.ع).",
+        "🏥 الفحص الطبي: بانتظار اعتماد نتيجة الفحص الطبي من وزارة الصحة لإصدار الإقامة."
       ],
-      "gov_fee_omr": 50.0,
-      "sanad_fee_omr": 5.0
+      "missing_checklist": [],
+      "services": [
+        {
+          "service_name_ar": "تجديد بطاقة مقيم والبطاقة الصحية (سلسلة متكاملة)",
+          "authority": "شرطة عُمان السلطانية + الصحة",
+          "status": "BLOCKED",
+          "blockers": [
+            "تجديد جواز سفر العامل (أقل من 6 أشهر)",
+            "إتمام الفحص الطبي (وزارة الصحة)"
+          ],
+          "gov_fee_omr": 21.0,
+          "sanad_fee_omr": 4.0
+        }
+      ],
+      "quote": {
+        "gov": 21.0,
+        "sanad": 4.0,
+        "vat": 0.2,
+        "fine": 20.0,
+        "total": 45.2
+      }
     },
     {
-      "service_code": "NEW_WORK_PERMIT",
-      "service_name_ar": "إصدار مأذونية عمل جديدة",
-      "status": "READY",
-      "blockers": [],
-      "gov_fee_omr": 201.0,
-      "sanad_fee_omr": 7.0
+      "track": "CORPORATE",
+      "id": "OM-ENT-002",
+      "ref_number": "1590411",
+      "title_ar": "الرواد العالمية للتقنية (استثمار أجنبي)",
+      "subtitle_ar": "سجل تجاري: 1590411 | 3 عمال (0 عماني)",
+      "client_phone": "96892345678",
+      "priority": "CRITICAL",
+      "risk_score": 85,
+      "alerts": [
+        "⚠️ تنبيه استباقي: شهادة الانتساب (غرفة عُمان) ينتهي خلال 22 يوماً.",
+        "⏳ عدّاد الاستثمار الأجنبي: متبقي 22 يوماً لتوظيف مواطن عماني قبل إيقاف السجل.",
+        "📉 عجز نسبة التعمين: الحالية 0.0% والمطلوبة 10.0%."
+      ],
+      "missing_checklist": [
+        "توفير/تجديد (الترخيص البلدي)"
+      ],
+      "services": [
+        {
+          "service_name_ar": "تسجيل / تحديث رقم مستفيد (وزارة المالية)",
+          "authority": "وزارة المالية",
+          "status": "READY",
+          "blockers": [],
+          "gov_fee_omr": 0.0,
+          "sanad_fee_omr": 3.0
+        },
+        {
+          "service_name_ar": "طلب تصريح عمل تجاري (مأذونية)",
+          "authority": "وزارة العمل",
+          "status": "BLOCKED",
+          "blockers": [
+            "توفير/تجديد (الترخيص البلدي)",
+            "استيفاء شرط التعمين"
+          ],
+          "gov_fee_omr": 201.0,
+          "sanad_fee_omr": 5.0
+        }
+      ],
+      "quote": {
+        "gov": 201.0,
+        "sanad": 8.0,
+        "vat": 0.4,
+        "fine": 0.0,
+        "total": 209.4
+      }
+    },
+    {
+      "track": "CORPORATE",
+      "id": "OM-ENT-001",
+      "ref_number": "1398452",
+      "title_ar": "مشاريع النهضة الحديثة للمقاولات ش.م.م",
+      "subtitle_ar": "سجل تجاري: 1398452 | 22 عمال (4 عماني)",
+      "client_phone": "96891234567",
+      "priority": "CRITICAL",
+      "risk_score": 70,
+      "alerts": [
+        "⛔ وثيقة منتهية: عقد الإيجار البلدي منذ 58 يوماً.",
+        "⚠️ تنبيه استباقي: الترخيص البلدي ينتهي خلال 12 يوماً."
+      ],
+      "missing_checklist": [
+        "توفير/تجديد (عقد الإيجار البلدي)"
+      ],
+      "services": [
+        {
+          "service_name_ar": "تجديد الترخيص البلدي",
+          "authority": "البلدية",
+          "status": "BLOCKED",
+          "blockers": [
+            "توفير/تجديد (عقد الإيجار البلدي)"
+          ],
+          "gov_fee_omr": 50.0,
+          "sanad_fee_omr": 5.0
+        },
+        {
+          "service_name_ar": "طلب تصريح عمل تجاري (مأذونية)",
+          "authority": "وزارة العمل",
+          "status": "READY",
+          "blockers": [],
+          "gov_fee_omr": 201.0,
+          "sanad_fee_omr": 5.0
+        }
+      ],
+      "quote": {
+        "gov": 251.0,
+        "sanad": 10.0,
+        "vat": 0.5,
+        "fine": 0.0,
+        "total": 261.5
+      }
+    },
+    {
+      "track": "INDIVIDUAL",
+      "id": "OM-IND-102",
+      "ref_number": "20948112",
+      "title_ar": "فاطمة بنت سعيد الحارثية (زيارة عائلية / استقدام جديد)",
+      "subtitle_ar": "الرقم المدني للكفيل: 20948112 | الفحص الطبي: ✅ معتمد",
+      "client_phone": "96896445566",
+      "priority": "HEALTHY",
+      "risk_score": 0,
+      "alerts": [],
+      "missing_checklist": [],
+      "services": [
+        {
+          "service_name_ar": "طلب تصريح عمل خاص (مأذونية عامل منزل)",
+          "authority": "وزارة العمل",
+          "status": "READY",
+          "blockers": [],
+          "gov_fee_omr": 141.0,
+          "sanad_fee_omr": 4.0
+        },
+        {
+          "service_name_ar": "إصدار تأشيرة زيارة عائلية",
+          "authority": "شرطة عُمان السلطانية",
+          "status": "READY",
+          "blockers": [],
+          "gov_fee_omr": 20.0,
+          "sanad_fee_omr": 4.0
+        }
+      ],
+      "quote": {
+        "gov": 161.0,
+        "sanad": 8.0,
+        "vat": 0.4,
+        "fine": 0.0,
+        "total": 169.4
+      }
     }
-  ],
-  "financial_quote_omr": {
-    "government_fees": 251.0,
-    "sanad_service_fees": 12.0,
-    "vat_5_pct": 0.6,
-    "grand_total_omr": 263.6
-  }
+  ]
 }
