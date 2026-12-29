@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة التسويق المباشر | Sanad Service Automation X</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div>
+      <div class="brand">🚀 بوابة التسويق المباشر لمراكز سند</div>
+      <div style="font-size:12px;color:var(--muted)">أداة التواصل اليومي الذكي (20 - 30 مكتباً في مسقط بأمان تام)</div>
+    </div>
+    <a href="index.html" class="btn btn-secondary">⬅️ العودة للوحة النظام</a>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--primary)">1️⃣ أدخل قائمة مكاتب سند المستهدفة اليوم</h3>
+    <p style="font-size:13px;color:var(--muted)">اكتب كل مكتب في سطر مستقل بصيغة: <strong>اسم المكتب - رقم الهاتف</strong> (مثال: <code>مركز السيب الماسي - 96891234567</code>)</p>
+    <textarea id="leadsInput" rows="6" style="width:100%;background:rgba(4,7,17,0.85);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:12px;font-size:13px;font-family:inherit" placeholder="مركز الحيل لخدمات سند - 96891112222&#10;مركز الموالح الذهبي - 96893334444&#10;مركز الخوض الحديثة - 96895556666"></textarea>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="generateCampaign()">⚡ توليد قائمة الإرسال الذكية</button>
+      <button class="btn btn-secondary" onclick="clearSentHistory()">🔄 مسح سجل المرسل سابقاً</button>
+    </div>
+  </div>
+
+  <div class="card" id="campaignBox" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="margin:0;color:var(--gold)">2️⃣ قائمة الإرسال المتتابع (<span id="sentCounter">0</span> / <span id="totalCounter">0</span>)</h3>
+      <span style="font-size:12px;color:var(--muted)">تنويع تلقائي لصيغة الرسالة لمنع التكرار</span>
+    </div>
+    <div id="leadsList" style="display:grid;gap:10px"></div>
+  </div>
+</div>
+
+<script>
+const DEMO_URL = "https://github.io";
+const TEMPLATES = new Array(
+  "السلام عليكم ورحمة الله وبركاته،\nتحية طيبة لإدارة *{OFFICE}* المحترمين 🇴🇲\n\nيسعدنا أن نعرض عليكم نظام *Sanad Service Automation X*؛ أول مساعد ذكي لمكاتب سند في عُمان لقراءة المستندات بالذكاء الاصطناعي وتدقيق المعاملات ومنع الأخطاء والغرامات قبل التقديم.\n\n🔗 جرّب النسخة الحية مباشرة من هاتفك:\n" + DEMO_URL + "\n\nيسعدنا تقديم تجربة مجانية لمدة شهر لمكتبكم الموقر.",
+  "السلام عليكم إدارة *{OFFICE}* الكرام 🇴🇲\n\nطورنا نظام *Sanad Service Automation X* خصيصاً لتسريع عمل موظفي مكاتب سند؛ حيث يقرأ صور البطاقات والسجلات التجارية والجوازات في ثانيتين، ويحسب الرسوم والغرامات، ويجهّز الفاتورة ورسالة الواتساب باسم وشعار مكتبكم بلمسة واحدة.\n\n🔗 رابط التجربة المباشرة:\n" + DEMO_URL + "\n\nنسعد بزيارتكم أو تفعيل النسخة التجريبية المجانية لكم.",
+  "أهلاً بكم إدارة *{OFFICE}* المحترمين 🇴🇲\n\nلرفع سرعة إنجاز المعاملات وتقليل الارتدادات في مكتبكم، نقدم لكم منصة *Sanad Service Automation X* المدعومة بالذكاء الاصطناعي لتدقيق معاملات الأفراد والشركات آلياً في سلطنة عُمان.\n\n🔗 شاهد النظام يعمل الآن:\n" + DEMO_URL + "\n\nمتاح الآن فترة تجريبية مجانية لمدة 30 يوماً لمكاتب مسقط."
+);
+
+function generateCampaign() {
+  const raw = document.getElementById('leadsInput').value.trim();
+  if (!raw) { alert('يرجى إدخال اسم ورقم مكتب واحد على الأقل.'); return; }
+  const sentLog = JSON.parse(localStorage.getItem('sanad_x_sent_leads') || '[]');
+  const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 5);
+  const listEl = document.getElementById('leadsList');
+  listEl.innerHTML = '';
+
+  let validCount = 0;
+  lines.forEach((line, idx) => {
+    const parts = line.split('-');
+    const name = parts[0] ? parts[0].trim() : 'مركز سند للخدمات';
+    const phone = parts[1] ? parts[1].replace(/\D/g, '') : line.replace(/\D/g, '');
+    if (phone.length < 8) return;
+    validCount++;
+
+    const tpl = TEMPLATES[idx % TEMPLATES.length].replace('{OFFICE}', name);
+    const waUrl = "https://wa.me" + phone + "?text=" + encodeURIComponent(tpl);
+    const isSent = sentLog.indexOf(phone) !== -1;
+
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:rgba(4,7,17,0.75);border:1px solid var(--border);padding:12px 16px;border-radius:12px';
+    const info = document.createElement('div');
+    info.innerHTML = '<strong>' + validCount + '. ' + name + '</strong><br><small style="color:var(--muted)">📞 ' + phone + '</small>';
+
+    const btn = document.createElement('a');
+    btn.href = waUrl; btn.target = '_blank';
+    btn.className = isSent ? 'btn btn-secondary' : 'btn btn-wa';
+    btn.innerText = isSent ? '✅ تم الإرسال (إعادة إرسال)' : '📲 إرسال العرض عبر واتساب';
+    btn.onclick = () => {
+      const log = JSON.parse(localStorage.getItem('sanad_x_sent_leads') || '[]');
+      if (log.indexOf(phone) === -1) { log.push(phone); localStorage.setItem('sanad_x_sent_leads', JSON.stringify(log)); }
+      btn.className = 'btn btn-secondary';
+      btn.innerText = '✅ تم الإرسال';
+      updateCounter(validCount);
+    };
+    row.append(info, btn);
+    listEl.appendChild(row);
+  });
+
+  document.getElementById('totalCounter').innerText = validCount;
+  updateCounter(validCount);
+  document.getElementById('campaignBox').style.display = 'block';
+}
+
+function updateCounter(total) {
+  const sentLog = JSON.parse(localStorage.getItem('sanad_x_sent_leads') || '[]');
+  document.getElementById('sentCounter').innerText = Math.min(sentLog.length, total);
+}
+
+function clearSentHistory() {
+  localStorage.removeItem('sanad_x_sent_leads');
+  alert('✅ تم تصفير سجل الإرسال اليومي.');
+  if (document.getElementById('leadsInput').value.trim()) generateCampaign();
+}
+</script>
+</body>
+</html>
