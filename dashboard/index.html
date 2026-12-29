@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanad Service Automation X v2.5 | المنصة الذكية لمراكز سند</title>
+  <style>
+    :root {
+      --bg: #0b1120; --surface: #1e293b; --surface-alt: #0f172a; --border: #334155;
+      --primary: #38bdf8; --accent: #10b981; --danger: #ef4444; --warn: #f59e0b; --text: #f8fafc; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; line-height: 1.6; }
+    .container { max-width: 1150px; margin: auto; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); padding: 16px 20px; border-radius: 16px; margin-bottom: 18px; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .track-switch { display: flex; gap: 8px; background: var(--surface-alt); padding: 6px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px; }
+    .track-btn { flex: 1; border: none; background: transparent; color: var(--muted); padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .track-btn.active { background: var(--primary); color: #082f49; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi-label { color: var(--muted); font-size: 12px; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .record-tabs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+    .pill { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .pill.active { border-color: var(--primary); background: rgba(56, 189, 248, 0.14); font-weight: 700; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot-CRITICAL { background: var(--danger); } .dot-WARNING { background: var(--warn); } .dot-HEALTHY { background: var(--accent); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .alert { background: rgba(239, 68, 68, 0.12); border-right: 4px solid var(--danger); padding: 11px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; }
+    .alert.warn { background: rgba(245, 158, 11, 0.12); border-right-color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: right; padding: 11px; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .status-READY { color: var(--accent); font-weight: 700; }
+    .status-BLOCKED { color: #f87171; font-weight: 700; }
+    .quote-box { background: linear-gradient(135deg, #0284c7, #0369a1); padding: 16px; border-radius: 12px; margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .btn-wa { background: #22c55e; color: #052e16; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">⚡ Sanad Service Automation X <span style="font-size:12px; color:var(--accent);">v2.5 Dual-Track</span></div>
+    <span style="font-size:12px; color:var(--muted);">المعيار العماني المعتمد (شركات + أفراد)</span>
+  </div>
+
+  <!-- Track Switcher -->
+  <div class="track-switch">
+    <button class="track-btn active" id="btn-ALL" onclick="setTrack('ALL')">🌐 جميع الملفات النشطة</button>
+    <button class="track-btn" id="btn-CORPORATE" onclick="setTrack('CORPORATE')">🏢 المنشآت والمستثمرون</button>
+    <button class="track-btn" id="btn-INDIVIDUAL" onclick="setTrack('INDIVIDUAL')">👤 الأفراد وعمالة المنازل</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">إجمالي الملفات</div><div class="kpi-val" id="kpi-total">0</div></div>
+    <div class="kpi"><div class="kpi-label">حالات حرجة / غرامات</div><div class="kpi-val" style="color:var(--danger)" id="kpi-crit">0</div></div>
+    <div class="kpi"><div class="kpi-label">إجمالي الفواتير المقدرة</div><div class="kpi-val" style="color:var(--primary)" id="kpi-rev">0.000 ر.ع</div></div>
+  </div>
+
+  <div class="record-tabs" id="recordTabs"></div>
+  <div id="detailView"></div>
+</div>
+
+<script>
+  let allRecords = [];
+  let currentTrack = 'ALL';
+  let selectedIdx = 0;
+
+  fetch('../data/verified_graph.json?t=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      allRecords = data.records || [];
+      render();
+    });
+
+  function setTrack(track) {
+    currentTrack = track;
+    selectedIdx = 0;
+    document.querySelectorAll('.track-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btn-' + track).classList.add('active');
+    render();
+  }
+
+  function render() {
+    const filtered = currentTrack === 'ALL' ? allRecords : allRecords.filter(r => r.track === currentTrack);
+    document.getElementById('kpi-total').innerText = filtered.length;
+    document.getElementById('kpi-crit').innerText = filtered.filter(r => r.priority === 'CRITICAL').length;
+    const rev = filtered.reduce((s, r) => s + r.quote.total, 0);
+    document.getElementById('kpi-rev').innerText = rev.toFixed(3) + ' ر.ع';
+
+    document.getElementById('recordTabs').innerHTML = filtered.map((r, i) => `
+      <div class="pill ${i === selectedIdx ? 'active' : ''}" onclick="selectedIdx=${i}; render();">
+        <span class="dot dot-${r.priority}"></span>
+        <span>${r.track === 'CORPORATE' ? '🏢' : '👤'} ${r.title_ar}</span>
+      </div>
+    `).join('');
+
+    if (!filtered.length) return;
+    const rec = filtered[selectedIdx];
+    const alertsHtml = rec.alerts.map(a => `<div class="alert ${a.includes('⚠️') || a.includes('⏳') ? 'warn' : ''}">${a}</div>`).join('');
+    const rowsHtml = rec.services.map(s => `
+      <tr>
+        <td><strong>${s.service_name_ar}</strong><br><small style="color:var(--muted)">${s.authority}</small></td>
+        <td class="${s.status === 'READY' ? 'status-READY' : 'status-BLOCKED'}">${s.status === 'READY' ? '✅ جاهزة' : '⛔ موقوفة'}</td>
+        <td>${s.blockers.length ? s.blockers.join(' + ') : 'لا توجد عوائق'}</td>
+        <td>${s.gov_fee_omr.toFixed(3)} ر.ع</td>
+        <td>${s.sanad_fee_omr.toFixed(3)} ر.ع</td>
+      </tr>
+    `).join('');
+
+    const waText = `السلام عليكم، من مركز سند للخدمات 🇴🇲\nالملف: *${rec.title_ar}*\nالمتطلبات: ${rec.missing_checklist.length ? rec.missing_checklist.join('، ') : 'مكتملة ✅'}\nالإجمالي المعتمد: *${rec.quote.total.toFixed(3)} ر.ع*`;
+    const waLink = `https://wa.me{rec.client_phone}?text=${encodeURIComponent(waText)}`;
+
+    document.getElementById('detailView').innerHTML = `
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0 0 4px 0;">${rec.title_ar}</h2>
+            <span style="color:var(--muted); font-size:13px;">${rec.subtitle_ar}</span>
+          </div>
+          <a href="${waLink}" target="_blank" class="btn-wa">📲 إرسال للعميل عبر واتساب</a>
+        </div>
+        ${alertsHtml || '<div class="alert" style="border-color:var(--accent); background:rgba(16,185,129,0.1);">✅ جميع الاشتراطات والوثائق سارية وسليمة 100%.</div>'}
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>المعاملة والجهة</th><th>الحالة</th><th>العوائق والتبعيات</th><th>رسوم حكومية</th><th>عمولة سند</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="quote-box">
+          <div>
+            <div style="font-size:12px; opacity:0.9;">الإجمالي الكلي (شامل ضريبة 5% والغرامات إن وجدت)</div>
+            <div style="font-size:24px; font-weight:800;">${rec.quote.total.toFixed(3)} ر.ع</div>
+          </div>
+          <div style="font-size:12px; text-align:left;">
+            حكومية: ${rec.quote.gov.toFixed(3)} ر.ع | سند: ${rec.quote.sanad.toFixed(3)} ر.ع<br>
+            ضريبة VAT: ${rec.quote.vat.toFixed(3)} ر.ع | غرامات: ${rec.quote.fine.toFixed(3)} ر.ع
+          </div>
+        </div>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>
