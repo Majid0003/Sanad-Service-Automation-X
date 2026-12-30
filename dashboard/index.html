@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanad Service Automation X | النظام الذكي لمراكز سند</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div>
+      <div class="brand" id="brandTitle">⚡ مركز سند للخدمات الذكية</div>
+      <div id="brandSub" style="font-size:12px;color:var(--muted);margin-top:2px">Sanad Service Automation X</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="openModal()">➕ معاملة جديدة (شركة / فرد)</button>
+      <button class="btn btn-secondary" onclick="openBrandSettings()">⚙️ هوية المكتب</button>
+      <button class="btn btn-wa" onclick="openBillingModal()">💳 الاشتراك والتجديد</button>
+      <button class="btn btn-secondary" onclick="exportDatabase()">💾 تصدير JSON</button>
+    </div>
+  </div>
+  <div class="track-switch">
+    <button class="track-btn active" id="btn-ALL" onclick="setTrack('ALL')">🌐 الكل (<span id="cnt-all">0</span>)</button>
+    <button class="track-btn" id="btn-CORPORATE" onclick="setTrack('CORPORATE')">🏢 المنشآت (<span id="cnt-corp">0</span>)</button>
+    <button class="track-btn" id="btn-INDIVIDUAL" onclick="setTrack('INDIVIDUAL')">👤 الأفراد (<span id="cnt-ind">0</span>)</button>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">إجمالي الملفات</div><div class="kpi-val" id="kpi-total">0</div></div>
+    <div class="kpi"><div class="kpi-label">حالات حرجة / غرامات</div><div class="kpi-val" style="color:var(--danger)" id="kpi-crit">0</div></div>
+    <div class="kpi"><div class="kpi-label">معاملات جاهزة</div><div class="kpi-val" style="color:var(--accent)" id="kpi-ready">0</div></div>
+    <div class="kpi"><div class="kpi-label">إجمالي الفواتير</div><div class="kpi-val" style="color:var(--gold)" id="kpi-rev">0.000 ر.ع</div></div>
+  </div>
+  <div class="controls">
+    <input type="text" id="searchBox" class="search-input" placeholder="🔍 ابحث بالاسم أو السجل التجاري أو الرقم المدني..." oninput="render()">
+    <select id="prioFilter" class="select-input" style="max-width:210px" onchange="render()">
+      <option value="ALL">جميع الأولويات</option>
+      <option value="CRITICAL">⛔ حالات حرجة فقط</option>
+      <option value="WARNING">⚠️ تنبيهات استباقية</option>
+      <option value="HEALTHY">✅ ملفات مكتملة</option>
+    </select>
+  </div>
+  <div class="record-tabs" id="recordTabs"></div>
+  <div id="detailView"></div>
+</div>
+<div class="modal-backdrop" id="intakeModal"><div class="modal" id="modalContent"></div></div>
+<script src="branding.js"></script>
+<script src="billing.js"></script>
+<script src="engine.js"></script>
+<script src="vision_ai.js"></script>
+<script src="ui.js"></script>
+<script src="modal.js"></script>
+<script src="storage.js"></script>
+</body>
+</html>
