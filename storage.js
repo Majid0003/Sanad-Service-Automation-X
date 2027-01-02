@@ -1,3 +1,17 @@
+function readLocalRecords() {
+  try {
+    const raw = localStorage.getItem('sanad_x_v3_records');
+    if (raw === null) return [];
+    const records = JSON.parse(raw);
+    if (!Array.isArray(records)) throw new TypeError('Invalid local records');
+    return records;
+  } catch (error) {
+    console.warn('تعذرت قراءة السجلات المحلية.', error.name);
+    alert('تعذرت قراءة السجلات المحلية. تم إيقاف التعديل لحماية البيانات المحفوظة.');
+    return null;
+  }
+}
+
 function submitNewRecord() {
   let raw = null;
   if (modalTrack === 'CORPORATE') {
@@ -47,8 +61,8 @@ function submitNewRecord() {
       documents: docs, requested_services: srvs
     };
   }
-  const rawStr = localStorage.getItem('sanad_x_v3_records');
-  const saved = rawStr ? JSON.parse(rawStr) : new Array();
+  const saved = readLocalRecords();
+  if (saved === null) return;
   saved.unshift(raw);
   localStorage.setItem('sanad_x_v3_records', JSON.stringify(saved));
   localRecords.unshift(evaluateRawRecord(raw, rulesMatrix));
@@ -57,8 +71,9 @@ function submitNewRecord() {
 
 function deleteLocal(id) {
   if (!confirm('هل تريد حذف هذا الملف؟')) return;
-  const rawStr = localStorage.getItem('sanad_x_v3_records');
-  const saved = (rawStr ? JSON.parse(rawStr) : new Array()).filter(r => (r.company_id || r.sponsor_id) !== id);
+  const records = readLocalRecords();
+  if (records === null) return;
+  const saved = records.filter(r => (r.company_id || r.sponsor_id) !== id);
   localStorage.setItem('sanad_x_v3_records', JSON.stringify(saved));
   localRecords = localRecords.filter(r => r.id !== id);
   render();
@@ -71,4 +86,4 @@ function exportDatabase() {
   document.body.appendChild(a); a.click(); a.remove();
 }
 
-init();
+init().catch(showError);

@@ -14,12 +14,13 @@
       <div id="brandSub" style="font-size:12px;color:var(--muted);margin-top:2px">Sanad Service Automation X</div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="openModal()">➕ معاملة جديدة (شركة / فرد)</button>
+      <button class="btn btn-primary" id="newRecord" onclick="openModal()" disabled>➕ معاملة جديدة (شركة / فرد)</button>
       <button class="btn btn-secondary" onclick="openBrandSettings()">⚙️ هوية المكتب</button>
       <button class="btn btn-wa" onclick="openBillingModal()">💳 الاشتراك والتجديد</button>
       <button class="btn btn-secondary" onclick="exportDatabase()">💾 تصدير JSON</button>
     </div>
   </div>
+  <div id="loadError" class="alert" role="alert" hidden></div>
   <div class="track-switch">
     <button class="track-btn active" id="btn-ALL" onclick="setTrack('ALL')">🌐 الكل (<span id="cnt-all">0</span>)</button>
     <button class="track-btn" id="btn-CORPORATE" onclick="setTrack('CORPORATE')">🏢 المنشآت (<span id="cnt-corp">0</span>)</button>

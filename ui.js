@@ -1,15 +1,28 @@
+async function fetchJson(path) {
+  const x = await fetch(path + '?t=' + Date.now());
+  if (!x.ok) throw new Error(path + ': HTTP ' + x.status);
+  return x.json();
+}
+
+function showError(error) {
+  console.error(error);
+  const message = document.getElementById('loadError');
+  message.textContent = 'تعذر تحميل بيانات النظام. يرجى إعادة تحميل الصفحة.';
+  message.hidden = false;
+}
+
 async function init() {
   applyOfficeBrand();
   const [g, r] = await Promise.all([
-    fetch('./data/verified_graph.json?t=' + Date.now()).then(x => x.json()),
-    fetch('./ontology/oman_rules_matrix.json?t=' + Date.now()).then(x => x.json())
+    fetchJson('./data/verified_graph.json'),
+    fetchJson('./ontology/oman_rules_matrix.json')
   ]);
   rulesMatrix = r;
   serverRecords = g.records || new Array();
-  const rawStr = localStorage.getItem('sanad_x_v3_records');
-  const saved = rawStr ? JSON.parse(rawStr) : new Array();
-  localRecords = saved.map(raw => evaluateRawRecord(raw, rulesMatrix));
+  const saved = readLocalRecords();
+  localRecords = (saved ?? []).map(raw => evaluateRawRecord(raw, rulesMatrix));
   render();
+  document.getElementById('newRecord').disabled = saved === null;
 }
 
 function setTrack(t) {

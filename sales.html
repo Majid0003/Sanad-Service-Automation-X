@@ -51,7 +51,7 @@ function generateCampaign() {
   const sentLog = sentStr ? JSON.parse(sentStr) : new Array();
   const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 5);
   const listEl = document.getElementById('leadsList');
-  listEl.innerHTML = '';
+  listEl.textContent = '';
 
   let validCount = 0;
   lines.forEach((line, idx) => {
@@ -69,7 +69,12 @@ function generateCampaign() {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:rgba(4,7,17,0.75);border:1px solid var(--border);padding:12px 16px;border-radius:12px';
     const info = document.createElement('div');
-    info.innerHTML = '<strong>' + validCount + '. ' + name + '</strong><br><small style="color:var(--muted)">📞 ' + phone + '</small>';
+    const office = document.createElement('strong');
+    office.textContent = validCount + '. ' + name;
+    const contact = document.createElement('small');
+    contact.style.color = 'var(--muted)';
+    contact.textContent = '📞 ' + phone;
+    info.append(office, document.createElement('br'), contact);
 
     const btn = document.createElement('a');
     btn.href = waUrl; btn.target = '_blank';

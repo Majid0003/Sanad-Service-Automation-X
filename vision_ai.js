@@ -37,12 +37,17 @@ async function processUploadedDocs(inputEl) {
       parts.push({ inlineData: { mimeType: file.type || 'image/jpeg', data: b64 } });
     }
 
-    const resp = await fetch('https://googleapis.com' + encodeURIComponent(apiKey), {
+    const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({ contents: new Array({ parts: parts }) })
     });
 
+    if (!resp.ok) {
+      statusEl.style.color = '#ef4444';
+      statusEl.innerText = '❌ تعذر إتمام طلب Gemini (HTTP ' + resp.status + ').';
+      return;
+    }
     const json = await resp.json();
     const rawText = json.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
     const d = JSON.parse(rawText);

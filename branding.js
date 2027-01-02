@@ -16,8 +16,6 @@ const MONTHLY_MAP = {
 const YEARLY_CODE = "SNX-PRO-94X7-OM27";
 
 function getOfficeBrand() {
-  const raw = localStorage.getItem('sanad_x_office_brand');
-  if (raw) return JSON.parse(raw);
   const initial = {
     office_name: 'مركز سند للخدمات الذكية',
     office_cr: '',
@@ -27,7 +25,17 @@ function getOfficeBrand() {
     expiry_ts: 0,
     used_keys: new Array()
   };
-  localStorage.setItem('sanad_x_office_brand', JSON.stringify(initial));
+  try {
+    const raw = localStorage.getItem('sanad_x_office_brand');
+    if (raw !== null) {
+      const brand = JSON.parse(raw);
+      if (!brand || typeof brand.office_name !== 'string') throw new TypeError('Invalid office brand');
+      return brand;
+    }
+    localStorage.setItem('sanad_x_office_brand', JSON.stringify(initial));
+  } catch (error) {
+    console.warn('تعذر تحميل هوية المكتب، سيتم استخدام الهوية الافتراضية.', error.name);
+  }
   return initial;
 }
 
