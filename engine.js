@@ -13,13 +13,16 @@ function evaluateRawRecord(raw, rules) {
   const docStatus = {};
 
   raw.documents.forEach(d => {
-    const daysLeft = Math.ceil((new Date(d.expiry_date) - today) / 86400000);
-    const isValid = daysLeft > 0;
+    const expiry = Date.parse(d.expiry_date);
+    const daysLeft = Number.isFinite(expiry) ? Math.ceil((expiry - today) / 86400000) : null;
+    const isValid = daysLeft !== null && daysLeft > 0;
     const dname = DOC_NAMES[d.doc_type] || d.doc_type;
     docStatus[d.doc_type] = { doc_name_ar: dname, days_left: daysLeft, is_valid: isValid };
     if (!isValid) {
       riskScore += 50;
-      alerts.push("⛔ وثيقة منتهية: " + dname + " منذ " + Math.abs(daysLeft) + " يوماً.");
+      alerts.push(daysLeft === null
+        ? "⛔ تاريخ انتهاء مفقود أو غير صالح: " + dname + "."
+        : "⛔ وثيقة منتهية: " + dname + " منذ " + Math.abs(daysLeft) + " يوماً.");
     } else if (raw.track === 'CORPORATE' && daysLeft <= rules.warning_threshold_days) {
       riskScore += 20;
       alerts.push("⚠️ تنبيه استباقي: " + dname + " ينتهي خلال " + daysLeft + " يوماً.");

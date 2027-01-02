@@ -5,6 +5,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -13,17 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 1. Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
-      - name: 2. Setup Python & Node.js for Full Audit
-        uses: actions/setup-python@v5
+      - name: 2. Setup Python for Full Audit
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
-      - name: 3. Setup Node.js (JS Syntax Checker)
-        uses: actions/setup-node@v4
+      - name: 3. Setup Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: 4. Audit JSON Matrices & Run Python Engine
         run: |
@@ -35,13 +41,14 @@ jobs:
 
       - name: 5. Audit All Dashboard JS & HTML Files
         run: |
-          for file in dashboard/*.js; do
+          for file in ./*.js; do
             echo "Checking $file..."
             node --check "$file"
           done
-          test -f dashboard/index.html
-          test -f dashboard/style.css
-          test -f dashboard/sales.html
+          test -f index.html
+          test -f style.css
+          test -f sales.html
+          node --test tests/dashboard.test.js
           echo "✅ All Dashboard JS & HTML Files Passed 100%"
 
       - name: 6. Commit Verified Graph
@@ -49,5 +56,8 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "Sanad X Audit Bot"
           git add data/verified_graph.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "✅ [Audit Passed] Verified System State"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "✅ [Audit Passed] Verified System State"
+            git pull --rebase
+            git push
+          fi
