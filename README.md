@@ -26,6 +26,7 @@ Service centers (**Sanad Centers**) across the Sultanate of Oman process thousan
 * **⚙️ Autonomous Workflow Routing:** Guides service agents step-by-step through multi-stage transactions, eliminating guesswork and reducing processing time.
 * **🧠 Smart Service Ontology:** Structures complex government service rules into a clear, machine-readable knowledge base tailored for the Omani regulatory environment.
 * **📊 Operational Audit & Readiness:** Tracks transaction status, flags missing requirements instantly, and maintains high service quality standards.
+* **Live OCR:** In a new transaction, choose the company or individual track, set the Gemini API key on this device, then select images or PDFs for one transaction together. The browser resizes large images locally and sends the batch to Gemini (original files for PDFs or if compression fails). Review the filled fields and verify any remaining defaults or missing values before submitting.
 
 ---
 

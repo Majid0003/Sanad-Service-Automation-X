@@ -40,11 +40,12 @@ function openModal() {
   ocrBox.style.cssText = 'background:rgba(56,189,248,0.1);border:1px dashed #38bdf8;padding:12px;border-radius:10px;margin-bottom:14px';
   const ocrLbl = document.createElement('label');
   ocrLbl.style.cssText = 'cursor:pointer;font-weight:700;color:#38bdf8;font-size:13px;display:block';
-  ocrLbl.innerText = '📎 ارفع صور المستندات دفعة واحدة (سجل / بطاقة مدنية / جواز / عقد إيجار)';
+  ocrLbl.innerText = '📎 ارفع المستندات دفعة واحدة (صور أو PDF) لإرسالها إلى Gemini';
   const ocrInp = document.createElement('input');
-  ocrInp.type = 'file'; ocrInp.accept = 'image/*'; ocrInp.multiple = true; ocrInp.style.marginTop = '8px';
-  ocrInp.onchange = () => processUploadedDocs(ocrInp);
+  ocrInp.type = 'file'; ocrInp.accept = 'image/*,application/pdf,.pdf'; ocrInp.multiple = true; ocrInp.style.marginTop = '8px';
+  ocrInp.id = 'ocrFiles'; ocrLbl.htmlFor = ocrInp.id;
   const ocrStat = document.createElement('div');
+  ocrStat.setAttribute('role', 'status');
   ocrStat.id = 'ocrStatus'; ocrStat.style.cssText = 'display:none;font-size:12px;margin-top:8px;font-weight:600';
   ocrBox.append(ocrLbl, ocrInp, ocrStat); box.appendChild(ocrBox);
 
@@ -97,8 +98,11 @@ function openModal() {
   )));
 
   const act = document.createElement('div'); act.style.cssText = 'display:flex;gap:10px;justify-content:flex-end';
-  const bCancel = document.createElement('button'); bCancel.className = 'btn btn-secondary'; bCancel.innerText = 'إلغاء'; bCancel.onclick = closeModal;
+  const bCancel = document.createElement('button'); bCancel.className = 'btn btn-secondary'; bCancel.innerText = 'إلغاء';
   const bSave = document.createElement('button'); bSave.className = 'btn btn-primary'; bSave.innerText = '⚡ تدقيق وإضافة للمحفظة'; bSave.onclick = submitNewRecord;
+  const ocrSession = new AbortController();
+  ocrInp.onchange = () => processUploadedDocs(ocrInp, [kBtn, bC, bI, bSave], ocrSession.signal);
+  bCancel.onclick = () => { ocrSession.abort(); closeModal(); };
   act.append(bCancel, bSave);
   box.append(fCorp, fInd, act);
   modalTrack = 'CORPORATE';
@@ -107,6 +111,7 @@ function openModal() {
 
 function closeModal() { document.getElementById('intakeModal').style.display = 'none'; }
 function switchModalTrack(t) {
+  if (modalTrack !== t) document.getElementById('ocrStatus').style.display = 'none';
   modalTrack = t;
   document.getElementById('m-btn-CORP').classList.toggle('active', t === 'CORPORATE');
   document.getElementById('m-btn-IND').classList.toggle('active', t === 'INDIVIDUAL');
