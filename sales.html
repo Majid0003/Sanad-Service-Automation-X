@@ -35,7 +35,7 @@
 </div>
 
 <script>
-const DEMO_URL = window.location.origin + "/Sanad-Service-Automation-X/dashboard/?v=5.0";
+const DEMO_URL = new URL('./?v=5.0', window.location.href).href;
 const OPENINGS = new Array(
   "السلام عليكم ورحمة الله وبركاته،\nتحية طيبة لإدارة *{OFFICE}* المحترمين 🇴🇲\n\nنبارك لكم جهودكم المتميزة في خدمة المراجعين، ويسعدنا أن نهدي مكتبكم الموقر *تفعيلاً مجانياً لمدة شهر كامل (30 يوماً)* لنظام *Sanad Service Automation X*؛ أول مساعد ذكي مصمم خصيصاً لمكاتب سند في سلطنة عُمان:",
   "السلام عليكم إدارة *{OFFICE}* الكرام 🇴🇲\n\nتقديراً لدوركم الرائد في تخليص المعاملات، يسرنا أن نمنح مكتبكم *فترة تجريبية مجانية بالكامل لمدة شهر (30 يوماً)* لتجربة نظام *Sanad Service Automation X*؛ المساعد الذكي الأول لمكاتب سند في عُمان:",

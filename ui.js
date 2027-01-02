@@ -1,8 +1,8 @@
 async function init() {
   applyOfficeBrand();
   const [g, r] = await Promise.all([
-    fetch('../data/verified_graph.json?t=' + Date.now()).then(x => x.json()),
-    fetch('../ontology/oman_rules_matrix.json?t=' + Date.now()).then(x => x.json())
+    fetch('./data/verified_graph.json?t=' + Date.now()).then(x => x.json()),
+    fetch('./ontology/oman_rules_matrix.json?t=' + Date.now()).then(x => x.json())
   ]);
   rulesMatrix = r;
   serverRecords = g.records || new Array();
