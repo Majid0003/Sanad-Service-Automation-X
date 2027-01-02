@@ -64,16 +64,17 @@ test('OCR posts the document with the API key only in the header', async () => {
     },
     fetch: async (url, options) => {
       request = new Request(url, options);
-      return new Response(null, { status: 404 });
+      return Response.json({ error: { message: 'Invalid key: mock-key' } }, { status: 404 });
     }
   });
   load('vision_ai.js', context);
   await context.processUploadedDocs({ files: [{ type: 'image/png' }] });
   assert.equal(request.method, 'POST');
-  assert.equal(request.url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent');
+  assert.equal(request.url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent');
   assert.equal(request.headers.get('x-goog-api-key'), 'mock-key');
   const body = await request.text();
   assert.doesNotMatch(body, /mock-key/);
   assert.deepEqual(JSON.parse(body).contents[0].parts[1].inlineData, { mimeType: 'image/png', data: 'AA==' });
   assert.match(status.innerText, /HTTP 404/);
+  assert.doesNotMatch(status.innerText, /mock-key/);
 });
